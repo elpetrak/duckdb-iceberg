@@ -184,6 +184,12 @@ jobs:
           ls benchmark/performance/*.benchmark > .github/regression/performance.csv
           python duckdb/scripts/regression/test_runner.py --old base/build/release/benchmark/benchmark_runner --new build/release/benchmark/benchmark_runner --benchmarks .github/regression/performance.csv --verbose --threads 2
 
+      - name: Regression Test Merge-on-Read Benchmarks
+        # Each benchmark sets its own thread count.
+        run: |
+          ls benchmark/merge_on_read/*.benchmark > .github/regression/merge_on_read.csv
+          python duckdb/scripts/regression/test_runner.py --old base/build/release/benchmark/benchmark_runner --new build/release/benchmark/benchmark_runner --benchmarks .github/regression/merge_on_read.csv --verbose
+
       - name: Regression Test Scan Tasks Benchmarks
         # Each benchmark sets its own thread count to compare one and eight threads.
         run: |

@@ -1,0 +1,12 @@
+# name: benchmark/merge_on_read/merge_v3_grouped.benchmark
+# description: Merge-on-read MERGE of 10% of the rows, all in the first data file, v3
+# group: [merge_on_read]
+
+template benchmark/merge_on_read/merge.benchmark.in
+OPERATION=merge
+FORMAT_VERSION=3
+LOCALITY=grouped
+TABLE=mor_merge_v3_grouped
+PREDICATE=id < 200000
+EXPECTED=200000
+DELETE_FILES=1
